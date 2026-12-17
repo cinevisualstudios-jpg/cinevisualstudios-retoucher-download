@@ -17,7 +17,7 @@ window.__TAURI_INTERNALS__ = {
       const R=[[],['eyesClosed'],['blurry'],['duplicate'],['underexposed'],[],['motionBlur'],[],['overexposed']];
       const D=['selected','toReview','rejected','rejected','toReview','selected','rejected','selected','toReview'];
       const photos=Array.from({length:27},(_,i)=>({id:'p'+i,relPath:'',fileName:'DSC_'+(2140+i)+'.NEF',kind:'raw',capturedAt:null,width:6000,height:4000,
-        exif:{camera:'Nikon Z 6III',lens:null,iso:640,shutter:'1/320',aperture:2.0,focalLength:85},thumbUrl:I[i%I.length],status:'analyzed',error:null,
+        exif:{camera:'Nikon Z 6III',lens:null,iso:640,shutter:'1/320',aperture:2.0,focalLength:85},thumbUrl:I[(i*4+Math.floor(i/9))%I.length],status:'analyzed',error:null,
         assessment:{score:Math.max(18,94-i*3),reasons:R[i%9],groupId:i<3?1:null,groupRank:i,breakdown:{focus:.93-(i%5)*.05,exposure:.88,eyes:i%9===1?.12:.96,aesthetic:null,uniqueness:1}},
         faces:[],mark:{flag:i===7?'pick':'none',rating:i%5===0?3:0,label:'none'},decision:D[i%9]}));
       const settings={sensitivity:'balanced',detectBlur:true,detectMotionBlur:true,detectSubjectFocus:true,artisticBlur:false,detectEyesClosed:true,detectUnderexposed:true,detectOverexposed:true,groupSimilar:true,keepPerGroup:1,detectExactDuplicates:true,groupWindowS:45,similarityThreshold:.9,sceneGapS:900};
