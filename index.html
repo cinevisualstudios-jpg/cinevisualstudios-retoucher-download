@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CineVisualStudios Retoucher — AI editing studio for Lightroom Classic</title>
+<meta name="description" content="CineVisualStudios Retoucher learns your editing style and edits, retouches and finishes whole weddings inside Lightroom Classic. $15 CAD one-time, for Mac.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#1c1c1c; --bg2:#242424; --bg3:#2c2b29; --line:#3a3734; --cream:#f7ead2; --text:#ece6db; --muted:#a39d92; --gold:#c9a46a; --radius:20px; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font:16px/1.65 Inter, system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+  img { display:block; max-width:100%; }
+  a { color:inherit; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 28px; }
+  h1, h2, h3 { font-family:"Cormorant Garamond", serif; font-weight:500; color:var(--cream); letter-spacing:-.01em; }
+  h2 { font-size:clamp(34px,4.4vw,54px); line-height:1.05; }
+  h2 em, h1 em { color:var(--gold); font-style:italic; }
+  .eyebrow { font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; font-weight:500; }
+  .lead { color:var(--muted); font-size:17px; max-width:560px; }
+  .promo { background:var(--cream); color:#1c1c1c; text-align:center; font-size:14px; padding:10px 16px; }
+  .promo a { font-weight:600; margin-left:10px; }
+  nav.top { position:sticky; top:0; z-index:10; background:rgba(28,28,28,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(255,255,255,.06); }
+  nav.top .wrap { display:flex; align-items:center; justify-content:space-between; height:68px; }
+  .brand { display:flex; align-items:center; gap:12px; text-decoration:none; }
+  .brand img { height:36px; border-radius:9px; }
+  .brand span { font:600 21px "Cormorant Garamond", serif; color:var(--cream); }
+  nav.top .links { display:flex; align-items:center; gap:30px; font-size:14px; }
+  nav.top .links a { color:var(--muted); text-decoration:none; }
+  nav.top .links a:hover { color:var(--cream); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; padding:14px 28px; border-radius:999px; font-weight:600; font-size:15px; text-decoration:none; transition:transform .15s, background .15s, border-color .15s; white-space:nowrap; }
+  .btn.primary, nav.top .links a.btn.primary { background:var(--cream); color:#1c1c1c; }
+  .btn.primary:hover { background:#fff7e6; transform:translateY(-1px); }
+  .btn.ghost { border:1px solid var(--line); color:var(--cream); }
+  .btn.ghost:hover { border-color:var(--gold); }
+  .btn.sm { padding:10px 20px; font-size:14px; }
+  .hero { padding:80px 0 60px; }
+  .hero .wrap { display:grid; grid-template-columns:1.05fr 1fr; gap:60px; align-items:center; }
+  .hero h1 { font-size:clamp(46px,6vw,82px); line-height:.98; margin-bottom:24px; }
+  .hero .lead { font-size:19px; margin-bottom:34px; }
+  .cta { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+  .reassure { margin-top:16px; font-size:13px; color:var(--muted); }
+  .compat { display:flex; gap:10px; flex-wrap:wrap; margin-top:34px; }
+  .chip { border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:13px; color:var(--muted); background:var(--bg2); }
+  .chip b { color:var(--cream); font-weight:500; }
+  .collage { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:14px; height:600px; }
+  .collage img { width:100%; height:100%; object-fit:cover; border-radius:var(--radius); }
+  .collage .tall { grid-row:span 2; }
+  .marquee { overflow:hidden; padding:30px 0 10px; mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+  .track { display:flex; gap:14px; width:max-content; animation:scroll 60s linear infinite; }
+  .track img { height:260px; width:auto; border-radius:16px; }
+  @keyframes scroll { to { transform:translateX(-50%); } }
+  .made-by { text-align:center; color:var(--muted); font-size:14px; margin-top:22px; }
+  .made-by b { color:var(--cream); font-weight:500; }
+  section { padding:110px 0; }
+  .center { text-align:center; }
+  .center .lead { margin:18px auto 0; }
+  .pills { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:34px; }
+  .pill { background:var(--bg2); border:1px solid var(--line); border-radius:999px; padding:12px 22px; font-size:15px; color:var(--cream); }
+  .pill i { font-style:normal; color:var(--gold); margin-right:8px; }
+  .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:56px; }
+  .step { background:var(--bg2); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
+  .step img { aspect-ratio:4/5; object-fit:cover; width:100%; }
+  .step .body { padding:22px 22px 26px; }
+  .step .num { font-size:14px; color:var(--gold); letter-spacing:.12em; }
+  .step h3 { font-size:30px; margin:4px 0 8px; }
+  .step p { color:var(--muted); font-size:15px; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+  .split.rev .media { order:2; }
+  .split .media img { border-radius:var(--radius); width:100%; aspect-ratio:4/5; object-fit:cover; }
+  .split h2 { margin-bottom:18px; }
+  .ticks { list-style:none; margin-top:26px; display:grid; gap:14px; text-align:left; }
+  .ticks li { display:flex; gap:12px; }
+  .ticks li::before { content:""; flex:none; width:20px; height:20px; margin-top:3px; border-radius:50%; background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='%231c1c1c' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
+  .note-card { margin-top:28px; background:var(--bg3); border:1px solid var(--line); border-radius:16px; padding:18px 20px; font-size:15px; color:var(--cream); }
+  .note-card small { display:block; color:var(--muted); font-size:12px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:6px; }
+  .tools { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:56px; }
+  .tool { position:relative; border-radius:var(--radius); overflow:hidden; aspect-ratio:4/3.4; border:1px solid var(--line); }
+  .tool img { width:100%; height:100%; object-fit:cover; transition:transform .6s; }
+  .tool:hover img { transform:scale(1.04); }
+  .tool .cap { position:absolute; left:0; right:0; bottom:0; padding:60px 22px 20px; background:linear-gradient(transparent, rgba(0,0,0,.82)); }
+  .tool h3 { font-size:28px; }
+  .tool p { color:#d6d0c6; font-size:14px; }
+  .price-card { max-width:560px; margin:50px auto 0; background:var(--bg2); border:1px solid var(--gold); border-radius:26px; padding:44px; text-align:left; }
+  .price-card .amt { font:500 72px/1 "Cormorant Garamond", serif; color:var(--cream); }
+  .price-card .amt small { font:400 17px Inter, sans-serif; color:var(--muted); margin-left:8px; }
+  .price-card .ticks { margin:26px 0 32px; }
+  .price-card .btn { width:100%; padding:17px; font-size:16px; }
+  .faq { max-width:820px; margin:50px auto 0; }
+  details { border-bottom:1px solid var(--line); padding:22px 4px; }
+  summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:20px; font:500 24px "Cormorant Garamond", serif; color:var(--cream); }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; font:300 28px Inter, sans-serif; color:var(--gold); transition:transform .2s; }
+  details[open] summary::after { transform:rotate(45deg); }
+  details p { color:var(--muted); margin-top:12px; }
+  details code { background:#111; border:1px solid var(--line); border-radius:8px; padding:2px 8px; font:13px ui-monospace, Menlo, monospace; color:var(--cream); }
+  .closing { position:relative; margin:0 28px 28px; border-radius:30px; overflow:hidden; min-height:520px; display:flex; align-items:center; }
+  .closing img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 35%; }
+  .closing::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(20,20,20,.92) 0%, rgba(20,20,20,.6) 50%, rgba(20,20,20,.15) 100%); z-index:1; }
+  .closing .inner { position:relative; z-index:2; padding:60px; max-width:620px; }
+  .closing h2 { font-size:clamp(40px,5vw,66px); margin-bottom:18px; }
+  .closing p { color:#d6d0c6; margin-bottom:30px; font-size:18px; }
+  footer { border-top:1px solid var(--line); padding:48px 0 60px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; align-items:center; }
+  footer .brand img { height:40px; border-radius:10px; }
+  footer .links { display:flex; gap:24px; flex-wrap:wrap; }
+  footer a { color:var(--muted); text-decoration:none; }
+  footer a:hover { color:var(--cream); }
+  @media (max-width:960px){
+    .hero .wrap, .split { grid-template-columns:1fr; gap:44px; }
+    .split.rev .media { order:0; }
+    .collage { height:460px; }
+    .flow, .tools { grid-template-columns:1fr 1fr; }
+    nav.top .links a:not(.btn) { display:none; }
+  }
+  @media (max-width:600px){
+    .flow, .tools { grid-template-columns:1fr; }
+    section { padding:80px 0; }
+    .closing { margin:0 14px 14px; }
+    .closing .inner { padding:34px; }
+    .price-card { padding:30px; }
+    .track img { height:190px; }
+    .brand span { font-size:17px; }
+  }
+  @media (prefers-reduced-motion:reduce){ .track { animation:none; } }
+</style>
+</head>
+<body>
+
+<div class="promo">Launch price: <b>$15 CAD, one time.</b> No subscription, no per-photo fees.<a href="#pricing">See what's included →</a></div>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="icon.png" alt=""><span>CineVisualStudios Retoucher</span></a>
+    <div class="links">
+      <a href="#workflow">Workflow</a>
+      <a href="#tools">AI tools</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn primary sm" href="https://buy.stripe.com/test_14AbJ05Y2gdM2lfbPhgrS00">Get Retoucher</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">AI editing studio for Lightroom Classic</div>
+      <h1>Edit a whole wedding <em>in your style</em> before the coffee's cold.</h1>
+      <p class="lead">Retoucher learns how you edit, applies your look, adds AI retouching and hands every photo back to Lightroom, fully editable. Built by a working wedding studio, for photographers.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://buy.stripe.com/test_14AbJ05Y2gdM2lfbPhgrS00">Get Retoucher · $15 CAD</a>
+        <a class="btn ghost" href="#workflow">See how it works</a>
+      </div>
+      <p class="reassure">One-time payment · Instant download · Your photos never leave your computer</p>
+      <div class="compat">
+        <span class="chip"><b>Lightroom Classic</b> 13.3+</span>
+        <span class="chip"><b>Mac</b> Apple Silicon</span>
+        <span class="chip"><b>Mac</b> Intel</span>
+      </div>
+    </div>
+    <div class="collage">
+      <img class="tall" src="https://images.unsplash.com/photo-1492175742197-ed20dc5a6bed?auto=format&fit=crop&w=1100&q=75" alt="Bride holding a bouquet">
+      <img src="https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=1100&q=75" alt="Bride in red bridal attire">
+      <img src="https://images.unsplash.com/photo-1622277430358-f4d134452e2e?auto=format&fit=crop&w=1100&q=75" alt="Bride by a window">
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <img src="https://images.unsplash.com/photo-1600685890506-593fdf55949b?auto=format&fit=crop&w=1100&q=75" alt=""><img src="https://images.unsplash.com/photo-1502955422409-06e43fd3eff3?auto=format&fit=crop&w=1100&q=75" alt=""><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1100&q=75" alt=""><img src="https://images.unsplash.com/photo-1610047614301-13c63f00c032?auto=format&fit=crop&w=1100&q=75" alt=""><img src="https://images.unsplash.com/photo-1549416878-b9ca95e26903?auto=format&fit=crop&w=1100&q=75" alt=""><img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=1100&q=75" alt=""><img src="https://images.unsplash.com/photo-1574871786514-46e1680ea587?auto=format&fit=crop&w=1100&q=75" alt=""><img src="https://images.unsplash.com/photo-1621621667797-e06afc217fb0?auto=format&fit=crop&w=1100&q=75" alt=""><img src="https://images.unsplash.com/photo-1599462616558-2b75fd26a283?auto=format&fit=crop&w=1100&q=75" alt="">
+    <img src="https://images.unsplash.com/photo-1600685890506-593fdf55949b?auto=format&fit=crop&w=1100&q=75" alt=""><img src="https://images.unsplash.com/photo-1502955422409-06e43fd3eff3?auto=format&fit=crop&w=1100&q=75" alt=""><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1100&q=75" alt=""><img src="https://images.unsplash.com/photo-1610047614301-13c63f00c032?auto=format&fit=crop&w=1100&q=75" alt=""><img src="https://images.unsplash.com/photo-1549416878-b9ca95e26903?auto=format&fit=crop&w=1100&q=75" alt=""><img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=1100&q=75" alt=""><img src="https://images.unsplash.com/photo-1574871786514-46e1680ea587?auto=format&fit=crop&w=1100&q=75" alt=""><img src="https://images.unsplash.com/photo-1621621667797-e06afc217fb0?auto=format&fit=crop&w=1100&q=75" alt=""><img src="https://images.unsplash.com/photo-1599462616558-2b75fd26a283?auto=format&fit=crop&w=1100&q=75" alt="">
+  </div>
+</div>
+<p class="made-by">Made by <b>CineVisualStudios</b>, a working wedding studio.</p>
+
+<section class="center">
+  <div class="wrap">
+    <div class="eyebrow">One app, three superpowers</div>
+    <h2>Your eye. Your look.<br>Without the late nights.</h2>
+    <div class="pills">
+      <span class="pill"><i>✦</i>Personal AI style</span>
+      <span class="pill"><i>✦</i>Your looks &amp; presets</span>
+      <span class="pill"><i>✦</i>AI masks &amp; retouching</span>
+    </div>
+  </div>
+</section>
+
+<section id="workflow" style="padding-top:0">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">The workflow</div>
+      <h2>From cull to client-ready in four steps</h2>
+      <p class="lead">Retoucher works alongside Lightroom Classic, not instead of it. Every edit lands as ordinary develop settings you can keep tweaking.</p>
+    </div>
+    <div class="flow">
+      <div class="step"><img src="https://images.unsplash.com/photo-1502955422409-06e43fd3eff3?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy"><div class="body"><div class="num">01</div><h3>Cull</h3><p>Pick in Lightroom with flags, stars or colour labels. Retoucher reads your open catalog and filters by flag, rating, label and folder.</p></div></div>
+      <div class="step"><img src="https://images.unsplash.com/photo-1549416878-b9ca95e26903?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy"><div class="body"><div class="num">02</div><h3>Edit</h3><p>Your personal style sets exposure, white balance and tone for every frame, then your chosen look goes on top.</p></div></div>
+      <div class="step"><img src="https://images.unsplash.com/photo-1599462616558-2b75fd26a283?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy"><div class="body"><div class="num">03</div><h3>Retouch</h3><p>Lightroom's own AI masks for skin, eyes, teeth, subject, background and sky, at the strength you choose.</p></div></div>
+      <div class="step"><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy"><div class="body"><div class="num">04</div><h3>Deliver</h3><p>Check a test batch, send the rest, and fine-tune anything in Lightroom. One click undoes the lot.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap split">
+    <div class="media"><img src="https://images.unsplash.com/photo-1600685890506-593fdf55949b?auto=format&fit=crop&w=1100&q=75" alt="Bridal portrait" loading="lazy"></div>
+    <div>
+      <div class="eyebrow">Personal AI style</div>
+      <h2>It learns how <em>you</em> edit</h2>
+      <p class="lead">Point Retoucher at a catalog you've already finished. In about a minute it learns your exposure, white balance and tone, then predicts them for every new photo from the shoot.</p>
+      <ul class="ticks">
+        <li>Train a style for each look you shoot: bright and airy, dark and moody, film</li>
+        <li>Runs on your Mac, so training is fast and private</li>
+        <li>Every slider stays editable in Lightroom</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap split rev">
+    <div class="media"><img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=1100&q=75" alt="Couple walking through a field" loading="lazy"></div>
+    <div>
+      <div class="eyebrow">Looks</div>
+      <h2>Your presets, plus fifteen of ours</h2>
+      <p class="lead">Retoucher uses the presets and profiles already installed in Lightroom, LUT-based ones included, and adds fifteen built-in looks: film, black and white, light and airy, dark and moody.</p>
+      <ul class="ticks">
+        <li>Preview any look on sample photos from the shoot before touching your catalog</li>
+        <li>Dial the strength up or down</li>
+        <li>Your presets are read, never copied or uploaded</li>
+      </ul>
+      <div class="note-card"><small>Shortcut</small>Select photos in Lightroom and press ⌃⌥⌘E to edit them with Retoucher instantly.</div>
+    </div>
+  </div>
+</section>
+
+<section id="tools" style="padding-top:0">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">AI tools</div>
+      <h2>Retouching that used to take all weekend</h2>
+      <p class="lead">Retoucher adds Lightroom's own AI masks with gentle, natural adjustments, and removes any mask that finds nothing.</p>
+    </div>
+    <div class="tools">
+      <div class="tool"><img src="https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy"><div class="cap"><h3>Smooth skin</h3><p>Soft, natural skin that still looks like skin.</p></div></div>
+      <div class="tool"><img src="https://images.unsplash.com/photo-1574871786514-46e1680ea587?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy"><div class="cap"><h3>Brighten eyes</h3><p>A touch of clarity and light where it matters.</p></div></div>
+      <div class="tool"><img src="https://images.unsplash.com/photo-1610047614301-13c63f00c032?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy"><div class="cap"><h3>Whiten teeth</h3><p>Subtle whitening on every smile in the set.</p></div></div>
+      <div class="tool"><img src="https://images.unsplash.com/photo-1492175742197-ed20dc5a6bed?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy"><div class="cap"><h3>Subject mask</h3><p>Lift the couple away from the scene.</p></div></div>
+      <div class="tool"><img src="https://images.unsplash.com/photo-1621621667797-e06afc217fb0?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy"><div class="cap"><h3>Background mask</h3><p>Calm busy backgrounds without touching people.</p></div></div>
+      <div class="tool"><img src="https://images.unsplash.com/photo-1502955422409-06e43fd3eff3?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy"><div class="cap"><h3>Sky</h3><p>Balanced, believable skies across the gallery.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap split">
+    <div class="media"><img src="https://images.unsplash.com/photo-1622277430358-f4d134452e2e?auto=format&fit=crop&w=1100&q=75" alt="Bride by a window" loading="lazy"></div>
+    <div>
+      <div class="eyebrow">Built for big days</div>
+      <h2>Hundreds of RAWs. One coffee.</h2>
+      <p class="lead">Retoucher edits a spread of test photos first. Like them? It edits the rest, with progress and time remaining. Don't? It undoes them.</p>
+      <ul class="ticks">
+        <li>Edited photos are tagged, and any that need a second look go into a collection</li>
+        <li>No account, no upload, no cloud: photos and catalogs stay on your Mac</li>
+        <li>No per-photo fees, ever</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="center" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Pricing</div>
+    <h2>One price. Yours to keep.</h2>
+    <div class="price-card">
+      <div class="amt">$15<small>CAD · one-time</small></div>
+      <ul class="ticks">
+        <li>Personal AI styles, unlimited training</li>
+        <li>15 built-in looks plus all your Lightroom presets</li>
+        <li>AI masks and retouching</li>
+        <li>Unlimited photos, no per-edit fees</li>
+        <li>Mac app for Apple Silicon and Intel</li>
+      </ul>
+      <a class="btn primary" href="https://buy.stripe.com/test_14AbJ05Y2gdM2lfbPhgrS00">Get Retoucher</a>
+      <p class="reassure" style="text-align:center">Secure checkout by Stripe · Download link right after payment</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="center"><div class="eyebrow">FAQ</div><h2>Questions, answered</h2></div>
+    <div class="faq">
+      <details><summary>What do I need to run it?</summary><p>A Mac (Apple Silicon or Intel) and Lightroom Classic 13.3 or later, which is needed for the AI masks.</p></details>
+      <details><summary>How do I get the app after paying?</summary><p>As soon as payment goes through you'll see a download link, and it's on your emailed receipt too. Pick Apple Silicon for M1, M2, M3 or M4 Macs, or Intel for older Macs.</p></details>
+      <details><summary>macOS says it can't open the app. What do I do?</summary><p>Retoucher isn't signed with an Apple developer certificate yet, so macOS blocks it the first time. Drag it to Applications, open Terminal, paste <code>xattr -cr "/Applications/CineVisualStudios Retoucher.app"</code> and press Return. Then open it normally.</p></details>
+      <details id="install"><summary>How do I connect it to Lightroom?</summary><p>Open Retoucher, go to Setup → Lightroom to install the Lightroom Classic plugin, then restart Lightroom.</p></details>
+      <details><summary>Will it change my photos permanently?</summary><p>No. Edits are written as normal Lightroom develop settings and masks. You can adjust any of them, and one click undoes a whole batch.</p></details>
+      <details><summary>Do my photos get uploaded anywhere?</summary><p>Never. Retoucher runs entirely on your Mac. There's no account and no cloud processing.</p></details>
+      <details><summary>Is it a subscription?</summary><p>No. You pay $15 CAD once and keep the app.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="closing">
+  <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1100&q=75" alt="Couple holding hands" loading="lazy">
+  <div class="inner">
+    <h2>More weddings. Fewer late nights.</h2>
+    <p>Hand the repetitive edits to Retoucher and spend the time behind the camera, or with the people you love.</p>
+    <a class="btn primary" href="https://buy.stripe.com/test_14AbJ05Y2gdM2lfbPhgrS00">Get Retoucher · $15 CAD</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><img src="icon.png" alt=""><div><div style="color:var(--cream)">CineVisualStudios Retoucher</div><div>© 2026 CineVisualStudios. Based on the open-source Retoucan project (MIT licence). Stock photos from <a href="https://unsplash.com/license">Unsplash</a>.</div></div></div>
+    <div class="links"><a href="#workflow">Workflow</a><a href="#tools">AI tools</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://cinevisualstudios.com">Studio</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
