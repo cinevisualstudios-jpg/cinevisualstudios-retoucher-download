@@ -15,22 +15,22 @@
     "subtitle": "Retoucher learns how you edit, applies your look, adds AI retouching and hands every photo back to Lightroom, fully editable. Built by a working wedding studio, for photographers.",
     "button": "Get Retoucher",
     "reassure": "Runs on your Mac · Works inside Lightroom Classic · Your photos never leave your computer",
-    "image_large": "https://images.unsplash.com/photo-1492175742197-ed20dc5a6bed?auto=format&fit=crop&w=1100&q=75",
-    "image_top": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=900&q=75",
-    "image_bottom": "https://images.unsplash.com/photo-1622277430358-f4d134452e2e?auto=format&fit=crop&w=900&q=75"
+    "image_large": "https://images.unsplash.com/photo-1550180390-11f5e76784c8?auto=format&fit=crop&w=1100&q=75",
+    "image_top": "https://images.unsplash.com/photo-1503350659573-076be1027134?auto=format&fit=crop&w=900&q=75",
+    "image_bottom": "https://images.unsplash.com/photo-1624228652954-9e3725a2a4f8?auto=format&fit=crop&w=900&q=75"
   },
   "gallery": {
     "caption": "Made by CineVisualStudios, a working wedding studio.",
     "images": [
-      "https://images.unsplash.com/photo-1600685890506-593fdf55949b?auto=format&fit=crop&w=700&q=75",
-      "https://images.unsplash.com/photo-1502955422409-06e43fd3eff3?auto=format&fit=crop&w=700&q=75",
-      "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=75",
-      "https://images.unsplash.com/photo-1610047614301-13c63f00c032?auto=format&fit=crop&w=700&q=75",
-      "https://images.unsplash.com/photo-1549416878-b9ca95e26903?auto=format&fit=crop&w=700&q=75",
-      "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=700&q=75",
-      "https://images.unsplash.com/photo-1574871786514-46e1680ea587?auto=format&fit=crop&w=700&q=75",
-      "https://images.unsplash.com/photo-1621621667797-e06afc217fb0?auto=format&fit=crop&w=700&q=75",
-      "https://images.unsplash.com/photo-1599462616558-2b75fd26a283?auto=format&fit=crop&w=700&q=75"
+      "https://images.unsplash.com/photo-1742442451705-b9f9849899b5?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1460978812857-470ed1c77af0?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1588433963304-7edb7af03908?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1634729108678-cc3457d01217?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1643216583837-f6d664d48eac?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1577947744466-acdebeff32d5?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1539640991685-70e124734a0f?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1617725145063-56958eadf557?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1536567307162-551e460b7fc2?auto=format&fit=crop&w=700&q=75"
     ]
   },
   "pillars": {
@@ -50,22 +50,22 @@
       {
         "title": "Cull",
         "text": "Pick in Lightroom with flags, stars or colour labels. Retoucher reads your open catalog and filters by flag, rating, label and folder.",
-        "image": "https://images.unsplash.com/photo-1502955422409-06e43fd3eff3?auto=format&fit=crop&w=700&q=75"
+        "image": "https://images.unsplash.com/photo-1696805966300-2d13a1c9aee3?auto=format&fit=crop&w=700&q=75"
       },
       {
         "title": "Edit",
         "text": "Your personal style sets exposure, white balance and tone for every frame, then your chosen look goes on top.",
-        "image": "https://images.unsplash.com/photo-1549416878-b9ca95e26903?auto=format&fit=crop&w=700&q=75"
+        "image": "https://images.unsplash.com/photo-1643216583837-f6d664d48eac?auto=format&fit=crop&w=700&q=75"
       },
       {
         "title": "Retouch",
         "text": "Lightroom's own AI masks for skin, eyes, teeth, subject, background and sky, at the strength you choose.",
-        "image": "https://images.unsplash.com/photo-1599462616558-2b75fd26a283?auto=format&fit=crop&w=700&q=75"
+        "image": "https://images.unsplash.com/photo-1742569180485-98676fbbb83f?auto=format&fit=crop&w=700&q=75"
       },
       {
         "title": "Deliver",
         "text": "Check a test batch, send the rest, and fine-tune anything in Lightroom. One click undoes the lot.",
-        "image": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=75"
+        "image": "https://images.unsplash.com/photo-1617725145063-56958eadf557?auto=format&fit=crop&w=700&q=75"
       }
     ]
   },
@@ -79,7 +79,7 @@
         "Runs on your Mac, so training is fast and private",
         "Every slider stays editable in Lightroom"
       ],
-      "image": "https://images.unsplash.com/photo-1600685890506-593fdf55949b?auto=format&fit=crop&w=1100&q=75"
+      "image": "https://images.unsplash.com/photo-1609737944646-89d957a451bc?auto=format&fit=crop&w=1100&q=75"
     },
     {
       "eyebrow": "Looks",
@@ -90,7 +90,7 @@
         "Dial the strength up or down",
         "Your presets are read, never copied or uploaded"
       ],
-      "image": "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=1100&q=75"
+      "image": "https://images.unsplash.com/photo-1634729108603-b3ea9ea28cc9?auto=format&fit=crop&w=1100&q=75"
     },
     {
       "eyebrow": "Built for big days",
@@ -101,7 +101,7 @@
         "No account, no upload, no cloud: photos and catalogs stay on your Mac",
         "No per-photo fees, ever"
       ],
-      "image": "https://images.unsplash.com/photo-1622277430358-f4d134452e2e?auto=format&fit=crop&w=1100&q=75"
+      "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1100&q=75"
     }
   ],
   "tools": {
@@ -112,32 +112,32 @@
       {
         "title": "Smooth skin",
         "text": "Soft, natural skin that still looks like skin.",
-        "image": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=800&q=75"
+        "image": "https://images.unsplash.com/photo-1601440497822-a52fd8d2863d?auto=format&fit=crop&w=800&q=75"
       },
       {
         "title": "Brighten eyes",
         "text": "A touch of clarity and light where it matters.",
-        "image": "https://images.unsplash.com/photo-1574871786514-46e1680ea587?auto=format&fit=crop&w=800&q=75"
+        "image": "https://images.unsplash.com/photo-1563715992443-774938f3e3b0?auto=format&fit=crop&w=800&q=75"
       },
       {
         "title": "Whiten teeth",
         "text": "Subtle whitening on every smile in the set.",
-        "image": "https://images.unsplash.com/photo-1610047614301-13c63f00c032?auto=format&fit=crop&w=800&q=75"
+        "image": "https://images.unsplash.com/photo-1773688189513-4f3f2f694cb6?auto=format&fit=crop&w=800&q=75"
       },
       {
         "title": "Subject mask",
         "text": "Lift the couple away from the scene.",
-        "image": "https://images.unsplash.com/photo-1492175742197-ed20dc5a6bed?auto=format&fit=crop&w=800&q=75"
+        "image": "https://images.unsplash.com/photo-1720535874037-baa991defb3b?auto=format&fit=crop&w=800&q=75"
       },
       {
         "title": "Background mask",
         "text": "Calm busy backgrounds without touching people.",
-        "image": "https://images.unsplash.com/photo-1621621667797-e06afc217fb0?auto=format&fit=crop&w=800&q=75"
+        "image": "https://images.unsplash.com/photo-1535428245347-3ab06a1b100a?auto=format&fit=crop&w=800&q=75"
       },
       {
         "title": "Sky",
         "text": "Balanced, believable skies across the gallery.",
-        "image": "https://images.unsplash.com/photo-1502955422409-06e43fd3eff3?auto=format&fit=crop&w=800&q=75"
+        "image": "https://images.unsplash.com/photo-1742442451705-b9f9849899b5?auto=format&fit=crop&w=800&q=75"
       }
     ]
   },
@@ -183,7 +183,7 @@
   "closing": {
     "title": "More weddings. Fewer late nights.",
     "text": "Hand the repetitive edits to Retoucher and spend the time behind the camera, or with the people you love.",
-    "image": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1800&q=75"
+    "image": "https://images.unsplash.com/photo-1624228652970-f4b8b27577c8?auto=format&fit=crop&w=1800&q=75"
   },
   "footer": {
     "text": "© 2026 CineVisualStudios. Based on the open-source Retoucan project (MIT licence). Stock photos from Unsplash.",
