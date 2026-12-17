@@ -64,7 +64,7 @@ ${sell && s.promo_bar ? `<a href="#pricing" class="block bg-accent text-on-accen
   <nav class="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-6">
     <a href="#" class="flex items-center gap-3 shrink-0"><img src="icon.png" alt="" class="h-8 w-8"><span class="font-semibold tracking-tight">CineVisualStudios <span class="font-normal text-muted">Retoucher</span></span></a>
     <div class="hidden md:flex items-center gap-8 text-sm text-muted">
-      <a class="hover:text-ink transition-colors" href="#app">The app</a>
+      <a class="hover:text-ink transition-colors" href="#inside">The app</a>
       <a class="hover:text-ink transition-colors" href="#workflow">Workflow</a>
       <a class="hover:text-ink transition-colors" href="#retouching">Retouching</a>
       ${sell ? '<a class="hover:text-ink transition-colors" href="#pricing">Pricing</a>' : ''}
@@ -99,7 +99,7 @@ ${sell && s.promo_bar ? `<a href="#pricing" class="block bg-accent text-on-accen
     </div>
   </section>` : ''}
 
-  ${list(ap.screens).length ? `<section id="app" class="scroll-mt-20 max-w-7xl mx-auto px-4 md:px-8 pt-24">
+  ${list(ap.screens).length ? `<section id="inside" class="scroll-mt-20 max-w-7xl mx-auto px-4 md:px-8 pt-24">
     <div class="grid lg:grid-cols-12 gap-8 items-end">
       <h2 class="lg:col-span-5 text-3xl md:text-[2.6rem] font-semibold tracking-[-0.03em] leading-[1.1]">${esc(ap.title)}</h2>
       <p class="lg:col-span-6 lg:col-start-7 text-muted leading-relaxed">${esc(ap.subtitle)}</p>
