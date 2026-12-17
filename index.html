@@ -1,181 +1,196 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="cinevisual">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CineVisualStudios Retoucher — AI editing studio for Lightroom Classic</title>
-<meta name="description" content="CineVisualStudios Retoucher learns your editing style and edits, retouches and finishes whole weddings inside Lightroom Classic. For Mac.">
+<meta name="color-scheme" content="dark light">
+<title>CineVisualStudios Retoucher: AI editing for Lightroom Classic</title>
+<meta name="description" content="Retoucher learns how you edit in Lightroom Classic, then applies your style and retouching to the photos you picked. For Mac.">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <style type="text/tailwindcss">
+  /* Darkroom contact sheet. One theme per visitor (follows their system setting), one accent: safelight red. */
+  :root {
+    --bg: #111212; --surface: #18191a; --ink: #ecebe8; --muted: #a09f9b; --line: #2b2c2d; --accent: #e3563f; --on-accent: #111212;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f1f1ef; --surface: #e7e7e4; --ink: #161616; --muted: #57574f; --line: #d3d3cf; --accent: #c13c28; --on-accent: #f7f7f5; }
+  }
   @theme {
-    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-    --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
-    --color-gold: #c9a46a;
-    --color-cream: #f7ead2;
+    --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --color-bg: var(--bg); --color-surface: var(--surface); --color-ink: var(--ink);
+    --color-muted: var(--muted); --color-line: var(--line); --color-accent: var(--accent); --color-on-accent: var(--on-accent);
   }
-  [data-theme="cinevisual"] {
-    color-scheme: dark;
-    --color-base-100: #1c1c1c; --color-base-200: #242424; --color-base-300: #2f2d2a; --color-base-content: #ece6db;
-    --color-primary: #f7ead2; --color-primary-content: #1c1c1c;
-    --color-secondary: #c9a46a; --color-secondary-content: #1c1c1c;
-    --color-accent: #c9a46a; --color-accent-content: #1c1c1c;
-    --color-neutral: #2c2b29; --color-neutral-content: #ece6db;
-    --radius-selector: 2rem; --radius-field: 2rem; --radius-box: 1.25rem;
-    --border: 1px; --depth: 0; --noise: 0;
-  }
-  @keyframes marquee { to { transform: translateX(-50%); } }
-  .marquee-track { animation: marquee 60s linear infinite; }
-  @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
-  .eyebrow { @apply text-xs uppercase tracking-[.22em] text-gold mb-3; }
-  .h2 { @apply font-serif text-4xl md:text-6xl text-cream leading-tight; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); }
+  .frame-no { @apply font-mono text-[11px] tracking-wide text-muted; }
+  .btn { @apply inline-flex items-center justify-center h-12 px-6 font-medium text-[15px] whitespace-nowrap transition-colors duration-200; }
+  .btn-solid { @apply btn bg-accent text-on-accent hover:opacity-90; }
+  .btn-line { @apply btn border border-line text-ink hover:border-ink; }
+  .photo { @apply w-full h-full object-cover transition-[filter] duration-300; }
+  .photo:hover { filter: brightness(1.06); }
+  .pick::after { content: ""; position: absolute; inset: -10px -8px; border: 2px solid var(--accent); border-radius: 50%; transform: rotate(-5deg); pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
-<body class="bg-base-100 text-base-content font-sans antialiased">
-<div id="app" class="min-h-screen"></div>
+<body class="font-sans antialiased">
+<div id="app" class="min-h-[100dvh]"></div>
 
 <script>
-// All text and images come from content/site.json, which you edit in the admin panel (Pages CMS).
+// Text and photos come from content/site.json, edited in the admin panel (app.pagescms.org).
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const img = (src, cls, alt='', lazy=true) => src ? `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}"${lazy?' loading="lazy"':''}>` : '';
-const tick = t => `<li class="flex gap-3"><span class="badge badge-secondary badge-sm mt-1.5">✓</span>${esc(t)}</li>`;
 const list = a => Array.isArray(a) ? a : [];
+const pic = (src, cls = '', alt = '', lazy = true) => src ? `<img class="photo ${cls}" src="${esc(src)}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''}>` : '';
+const points = a => `<ul class="mt-8 space-y-3 border-l border-line pl-5 text-[15px]">${list(a).map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
 
 function render(c) {
-  const s = c.settings || {}, sell = !!s.sales_open, buy = esc(s.buy_link || '#'), price = `${esc(s.price)} ${esc(s.currency)}`.trim();
-  const soon = esc(s.coming_soon_text || 'Coming soon');
-  const cta = (cls, withPrice) => sell ? `<a href="${buy}" class="${cls}">${esc((c.hero||{}).button)}${withPrice ? ' · ' + price : ''}</a>` : `<span class="${cls} btn-disabled !bg-base-300 !text-base-content/70">${soon}</span>`;
-  const h = c.hero || {}, g = c.gallery || {}, p = c.pillars || {}, w = c.workflow || {}, t = c.tools || {}, pr = c.pricing || {}, f = c.faq || {}, cl = c.closing || {}, ft = c.footer || {};
-  const strip = list(g.images);
-  const feature = (x, i) => `
-<section class="pb-24 px-6">
-  <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
-    ${img(x.image, `rounded-box w-full aspect-[4/5] object-cover ${i % 2 ? 'lg:order-2' : ''}`, x.title)}
-    <div>
-      <p class="eyebrow">${esc(x.eyebrow)}</p>
-      <h2 class="h2 mb-5">${esc(x.title)}</h2>
-      <p class="text-base-content/70 text-lg">${esc(x.text)}</p>
-      <ul class="mt-8 space-y-4">${list(x.points).map(tick).join('')}</ul>
-    </div>
-  </div>
-</section>`;
+  const s = c.settings || {}, sell = !!s.sales_open, buy = esc(s.buy_link || '#');
+  const h = c.hero || {}, w = c.workflow || {}, t = c.tools || {}, pr = c.pricing || {}, f = c.faq || {}, cl = c.closing || {}, ft = c.footer || {};
+  const [f1, f2, f3] = list(c.features);
+  const sheet = list((c.gallery || {}).images).slice(0, 8);
+  const price = `${esc(s.price)} ${esc(s.currency)}`.trim();
 
   document.getElementById('app').innerHTML = `
-${sell && s.promo_bar ? `<div class="bg-primary text-primary-content text-center text-sm py-2.5 px-4">${esc(s.promo_bar)} <a href="#pricing" class="link font-semibold ml-2">See what's included →</a></div>` : ''}
+${sell && s.promo_bar ? `<a href="#pricing" class="block bg-accent text-on-accent text-center text-sm py-2 px-4">${esc(s.promo_bar)}</a>` : ''}
 
-<div class="navbar sticky top-0 z-30 bg-base-100/80 backdrop-blur border-b border-white/5 px-4 lg:px-10">
-  <div class="navbar-start"><a href="#" class="flex items-center gap-3"><img src="icon.png" alt="" class="h-9 w-9 rounded-lg"><span class="font-serif text-xl font-semibold text-cream">CineVisualStudios Retoucher</span></a></div>
-  <div class="navbar-center hidden lg:flex"><ul class="menu menu-horizontal gap-1 text-sm text-base-content/70"><li><a href="#workflow">Workflow</a></li><li><a href="#tools">AI tools</a></li>${sell ? '<li><a href="#pricing">Pricing</a></li>' : ''}<li><a href="#faq">FAQ</a></li></ul></div>
-  <div class="navbar-end">${sell ? `<a href="${buy}" class="btn btn-primary btn-sm rounded-full px-5">${esc(h.button || 'Get Retoucher')}</a>` : `<span class="badge badge-outline badge-secondary">${soon}</span>`}</div>
-</div>
+<header class="sticky top-0 z-30 bg-bg/90 backdrop-blur-sm border-b border-line">
+  <nav class="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-6">
+    <a href="#" class="flex items-center gap-3 shrink-0"><img src="icon.png" alt="" class="h-8 w-8"><span class="font-semibold tracking-tight">CineVisualStudios <span class="font-normal text-muted">Retoucher</span></span></a>
+    <div class="hidden md:flex items-center gap-8 text-sm text-muted">
+      <a class="hover:text-ink transition-colors" href="#workflow">Workflow</a>
+      <a class="hover:text-ink transition-colors" href="#retouching">Retouching</a>
+      ${sell ? '<a class="hover:text-ink transition-colors" href="#pricing">Pricing</a>' : ''}
+      <a class="hover:text-ink transition-colors" href="#questions">Questions</a>
+    </div>
+    ${sell ? `<a href="${buy}" class="btn-solid !h-10 !px-5 text-sm">${esc(h.button)}</a>` : `<span class="font-mono text-xs text-muted shrink-0">${esc(s.coming_soon_text || 'Coming soon')} for Mac</span>`}
+  </nav>
+</header>
 
-<section class="hero py-16 lg:py-24">
-  <div class="hero-content max-w-7xl w-full flex-col lg:flex-row gap-14 px-6">
-    <div class="flex-1">
-      <div class="badge badge-outline badge-secondary uppercase tracking-[.2em] text-[11px] py-3 px-4 mb-6">${esc(h.eyebrow)}</div>
-      <h1 class="font-serif text-5xl md:text-7xl leading-[.98] text-cream font-medium mb-6">${esc(h.title_start)} <em class="text-gold">${esc(h.title_highlight)}</em> ${esc(h.title_end)}</h1>
-      <p class="text-lg text-base-content/70 max-w-xl mb-8">${esc(h.subtitle)}</p>
-      <div class="flex flex-wrap gap-3">
-        ${cta('btn btn-primary btn-lg rounded-full px-8', true)}
-        <a href="#workflow" class="btn btn-outline btn-lg rounded-full px-8 border-base-300">See how it works</a>
+<main>
+  <section class="max-w-7xl mx-auto px-4 md:px-8 pt-14 md:pt-20 pb-12 grid lg:grid-cols-12 gap-10 lg:gap-16 items-end">
+    <div class="lg:col-span-7">
+      <h1 class="text-[2.6rem] sm:text-5xl lg:text-[4.1rem] font-semibold tracking-[-0.035em] leading-[1.08]">${esc(h.title_start)} <em class="font-semibold text-accent pb-1">${esc(h.title_highlight)}</em> ${esc(h.title_end)}</h1>
+      <p class="mt-6 text-lg text-muted max-w-[34ch] leading-relaxed">${esc(h.subtitle)}</p>
+      <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="#workflow" class="btn-line">See how it works</a>
+        ${sell ? `<span class="text-sm text-muted">${price}, one time</span>` : ''}
       </div>
-      <p class="text-sm text-base-content/60 mt-4">${esc(h.reassure)}</p>
-      <div class="flex flex-wrap gap-2 mt-8">
-        <span class="badge badge-lg bg-base-200 border-base-300"><b class="text-cream font-medium mr-1">Lightroom Classic</b> 13.3+</span>
-        <span class="badge badge-lg bg-base-200 border-base-300"><b class="text-cream font-medium mr-1">Mac</b> Apple Silicon</span>
-        <span class="badge badge-lg bg-base-200 border-base-300"><b class="text-cream font-medium mr-1">Mac</b> Intel</span>
-      </div>
+      <p class="mt-10 frame-no max-w-md leading-relaxed">${esc(h.reassure)}</p>
     </div>
-    <div class="flex-1 w-full grid grid-cols-2 grid-rows-2 gap-3 h-[460px] md:h-[600px]">
-      ${img(h.image_large, 'row-span-2 w-full h-full object-cover rounded-box', '', false)}
-      ${img(h.image_top, 'w-full h-full object-cover rounded-box', '', false)}
-      ${img(h.image_bottom, 'w-full h-full object-cover rounded-box', '', false)}
-    </div>
-  </div>
-</section>
+    <figure class="lg:col-span-5 aspect-[4/5] overflow-hidden bg-surface">${pic(h.image_large, '', 'Bride in a lace veil', false)}</figure>
+  </section>
 
-${strip.length ? `<div class="overflow-hidden py-4 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]" aria-hidden="true">
-  <div class="marquee-track flex gap-3 w-max">${[...strip, ...strip].map(u => img(u, 'h-48 md:h-64 w-auto rounded-2xl')).join('')}</div>
-</div>` : ''}
-<p class="text-center text-sm text-base-content/60 mt-4">${esc(g.caption)}</p>
-
-<section class="py-24 text-center px-6">
-  <p class="eyebrow">${esc(p.eyebrow)}</p>
-  <h2 class="h2 max-w-3xl mx-auto">${esc(p.title)}</h2>
-  <div class="flex flex-wrap justify-center gap-3 mt-10">${list(p.items).map(x => `<div class="badge badge-xl bg-base-200 border-base-300 py-5 px-6"><span class="text-gold mr-2">✦</span>${esc(x)}</div>`).join('')}</div>
-</section>
-
-<section id="workflow" class="pb-24 px-6 scroll-mt-20">
-  <div class="max-w-7xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto"><p class="eyebrow">${esc(w.eyebrow)}</p><h2 class="h2">${esc(w.title)}</h2><p class="text-base-content/70 mt-4">${esc(w.subtitle)}</p></div>
-    <ul class="steps steps-horizontal w-full mt-12 hidden md:grid text-sm">${list(w.steps).map(x => `<li class="step step-secondary">${esc(x.title)}</li>`).join('')}</ul>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
-      ${list(w.steps).map((x, i) => `<div class="card bg-base-200 border border-base-300 overflow-hidden">
-        <figure>${img(x.image, 'aspect-[4/5] object-cover w-full', x.title)}</figure>
-        <div class="card-body"><span class="text-gold text-sm tracking-widest">${String(i + 1).padStart(2, '0')}</span><h3 class="card-title font-serif text-3xl text-cream font-medium">${esc(x.title)}</h3><p class="text-base-content/70 text-sm">${esc(x.text)}</p></div>
-      </div>`).join('')}
-    </div>
-  </div>
-</section>
-
-${list(c.features).slice(0, 2).map(feature).join('')}
-
-<section id="tools" class="pb-24 px-6 scroll-mt-20">
-  <div class="max-w-7xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto"><p class="eyebrow">${esc(t.eyebrow)}</p><h2 class="h2">${esc(t.title)}</h2><p class="text-base-content/70 mt-4">${esc(t.subtitle)}</p></div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
-      ${list(t.items).map(x => `<div class="relative rounded-box overflow-hidden border border-base-300 group aspect-[4/3.4]">
-        ${img(x.image, 'absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-105', x.title)}
-        <div class="absolute inset-x-0 bottom-0 p-6 pt-20 bg-gradient-to-t from-black/85 to-transparent"><h3 class="font-serif text-3xl text-cream font-medium">${esc(x.title)}</h3><p class="text-sm text-white/80">${esc(x.text)}</p></div>
-      </div>`).join('')}
-    </div>
-  </div>
-</section>
-
-${list(c.features).slice(2).map((x, i) => feature(x, i + 2)).join('')}
-
-${sell ? `<section id="pricing" class="pb-24 px-6 text-center scroll-mt-20">
-  <p class="eyebrow">${esc(pr.eyebrow)}</p><h2 class="h2">${esc(pr.title)}</h2>
-  <div class="card bg-base-200 border border-secondary max-w-lg mx-auto mt-12 text-left">
-    <div class="card-body p-10">
-      ${pr.badge ? `<div class="badge badge-secondary mb-2">${esc(pr.badge)}</div>` : ''}
-      <p class="font-serif text-7xl text-cream leading-none">${esc(s.price)}<span class="font-sans text-base text-base-content/60 ml-2">${esc(s.currency)} · ${esc(pr.note)}</span></p>
-      <ul class="mt-8 mb-8 space-y-3">${list(pr.includes).map(tick).join('')}</ul>
-      <a href="${buy}" class="btn btn-primary btn-lg btn-block rounded-full">${esc(h.button)}</a>
-      <p class="text-center text-sm text-base-content/60 mt-3">${esc(pr.small_print)}</p>
-    </div>
-  </div>
-</section>` : ''}
-
-<section id="faq" class="pb-24 px-6 scroll-mt-20">
-  <div class="max-w-3xl mx-auto">
-    <div class="text-center mb-10"><p class="eyebrow">FAQ</p><h2 class="h2">${esc(f.title)}</h2></div>
-    <div class="join join-vertical w-full">
-      ${list(f.items).map((x, i) => `<div ${/install/i.test(x.question) ? 'id="install" ' : ''}class="collapse collapse-plus join-item border-b border-base-300 scroll-mt-20"><input type="radio" name="faq"${i ? '' : ' checked'}><div class="collapse-title font-serif text-2xl text-cream">${esc(x.question)}</div><div class="collapse-content text-base-content/70"><p>${esc(x.answer)}</p></div></div>`).join('')}
-    </div>
-  </div>
-</section>
-
-<section class="px-4 md:px-7 pb-7">
-  <div class="hero min-h-[520px] rounded-[2rem] overflow-hidden" style="background-image:url('${esc(cl.image)}');background-position:center 35%">
-    <div class="hero-overlay bg-gradient-to-r from-black/90 via-black/55 to-black/10"></div>
-    <div class="hero-content w-full max-w-7xl justify-start text-left lg:px-16">
-      <div class="max-w-xl">
-        <h2 class="font-serif text-5xl md:text-7xl text-cream leading-tight mb-5">${esc(cl.title)}</h2>
-        <p class="text-lg text-white/80 mb-8">${esc(cl.text)}</p>
-        ${cta('btn btn-primary btn-lg rounded-full px-8', true)}
+  ${sheet.length ? `<section aria-label="Contact sheet" class="border-y border-line bg-surface/60">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-8 overflow-x-auto">
+      <div class="grid grid-flow-col auto-cols-[42%] sm:auto-cols-[28%] lg:auto-cols-fr gap-3 min-w-max lg:min-w-0">
+        ${sheet.map((src, i) => `<figure class="${i === 2 ? 'pick relative' : ''}">
+          <div class="aspect-[3/4] overflow-hidden bg-bg">${pic(src)}</div>
+          <figcaption class="frame-no mt-2 ${i === 2 ? '!text-accent' : ''}">${String(i + 12).padStart(2, '0')}A${i === 2 ? '  picked' : ''}</figcaption>
+        </figure>`).join('')}
       </div>
     </div>
-  </div>
-</section>
+  </section>` : ''}
 
-<footer class="footer sm:footer-horizontal border-t border-base-300 px-6 lg:px-10 py-12 text-base-content/60 text-sm">
-  <aside class="flex items-center gap-3"><img src="icon.png" alt="" class="h-10 w-10 rounded-lg"><div><p class="text-cream">CineVisualStudios Retoucher</p><p>${esc(ft.text)}</p></div></aside>
-  <nav class="sm:justify-self-end flex flex-wrap gap-6"><a class="link link-hover" href="#workflow">Workflow</a><a class="link link-hover" href="#tools">AI tools</a>${sell ? '<a class="link link-hover" href="#pricing">Pricing</a>' : ''}<a class="link link-hover" href="#faq">FAQ</a>${ft.studio_link ? `<a class="link link-hover" href="${esc(ft.studio_link)}">Studio</a>` : ''}</nav>
+  <section id="workflow" class="scroll-mt-20 max-w-7xl mx-auto px-4 md:px-8 py-24 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-4 lg:sticky lg:top-28 self-start">
+      <h2 class="text-3xl md:text-[2.6rem] font-semibold tracking-[-0.03em] leading-[1.1]">${esc(w.title)}</h2>
+      <p class="mt-5 text-muted leading-relaxed max-w-[38ch]">${esc(w.subtitle)}</p>
+    </div>
+    <ol class="lg:col-span-7 lg:col-start-6">
+      ${list(w.steps).map((x, i) => `<li class="grid grid-cols-[88px_1fr] sm:grid-cols-[120px_1fr] gap-5 sm:gap-8 py-7 border-t border-line">
+        <div class="aspect-square overflow-hidden bg-surface">${pic(x.image, '', x.title)}</div>
+        <div><span class="frame-no">Step ${i + 1}</span><h3 class="mt-1 text-2xl font-semibold tracking-tight">${esc(x.title)}</h3><p class="mt-2 text-muted leading-relaxed max-w-[52ch]">${esc(x.text)}</p></div>
+      </li>`).join('')}
+    </ol>
+  </section>
+
+  ${f1 ? `<section class="max-w-7xl mx-auto px-4 md:px-8 pb-24">
+    <figure class="aspect-[16/9] md:aspect-[21/9] overflow-hidden bg-surface">${pic(f1.image, '', f1.title)}</figure>
+    <div class="mt-10 grid lg:grid-cols-12 gap-8">
+      <h2 class="lg:col-span-5 text-3xl md:text-[2.6rem] font-semibold tracking-[-0.03em] leading-[1.1]">${esc(f1.title)}</h2>
+      <div class="lg:col-span-6 lg:col-start-7"><p class="text-lg text-muted leading-relaxed">${esc(f1.text)}</p>${points(f1.points)}</div>
+    </div>
+  </section>` : ''}
+
+  ${f2 ? `<section class="border-t border-line">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-24 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5">
+        <h2 class="text-3xl md:text-[2.6rem] font-semibold tracking-[-0.03em] leading-[1.1]">${esc(f2.title)}</h2>
+        <p class="mt-5 text-lg text-muted leading-relaxed">${esc(f2.text)}</p>${points(f2.points)}
+        <p class="mt-8 text-sm text-muted">Shortcut: select photos in Lightroom and press <kbd class="font-mono text-ink">Ctrl Opt Cmd E</kbd>.</p>
+      </div>
+      <figure class="lg:col-span-6 lg:col-start-7 aspect-[4/5] overflow-hidden bg-surface">${pic(f2.image, '', f2.title)}</figure>
+    </div>
+  </section>` : ''}
+
+  <section id="retouching" class="scroll-mt-20 border-t border-line">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-24">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl md:text-[2.6rem] font-semibold tracking-[-0.03em] leading-[1.1]">${esc(t.title)}</h2>
+        <p class="mt-5 text-lg text-muted leading-relaxed">${esc(t.subtitle)}</p>
+      </div>
+      <div class="mt-12 grid md:grid-cols-2 gap-x-12">
+        ${list(t.items).map(x => `<div class="grid grid-cols-[72px_1fr] gap-5 py-6 border-t border-line items-center">
+          <div class="aspect-square overflow-hidden bg-surface">${pic(x.image, '', x.title)}</div>
+          <div><h3 class="text-lg font-semibold tracking-tight">${esc(x.title)}</h3><p class="text-muted text-[15px]">${esc(x.text)}</p></div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  ${f3 ? `<section class="border-t border-line">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-24 grid lg:grid-cols-12 gap-12 items-start">
+      <figure class="lg:col-span-4 aspect-[3/4] overflow-hidden bg-surface">${pic(f3.image, '', f3.title)}</figure>
+      <div class="lg:col-span-7 lg:col-start-6 lg:pt-10">
+        <h2 class="text-3xl md:text-[2.6rem] font-semibold tracking-[-0.03em] leading-[1.1]">${esc(f3.title)}</h2>
+        <p class="mt-5 text-lg text-muted leading-relaxed max-w-[56ch]">${esc(f3.text)}</p>${points(f3.points)}
+      </div>
+    </div>
+  </section>` : ''}
+
+  ${sell ? `<section id="pricing" class="scroll-mt-20 border-t border-line">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-24 grid lg:grid-cols-12 gap-10 items-end">
+      <div class="lg:col-span-5">
+        <h2 class="text-3xl md:text-[2.6rem] font-semibold tracking-[-0.03em] leading-[1.1]">${esc(pr.title)}</h2>
+        <p class="mt-6 text-6xl font-semibold tracking-[-0.04em]">${esc(s.price)} <span class="text-lg font-normal text-muted tracking-normal">${esc(s.currency)}, ${esc(pr.note)}</span></p>
+      </div>
+      <div class="lg:col-span-6 lg:col-start-7">
+        <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-[15px]">${list(pr.includes).map(x => `<li class="border-t border-line pt-3">${esc(x)}</li>`).join('')}</ul>
+        <a href="${buy}" class="btn-solid mt-8 w-full sm:w-auto">${esc(h.button)}</a>
+        <p class="mt-3 frame-no">${esc(pr.small_print)}</p>
+      </div>
+    </div>
+  </section>` : ''}
+
+  <section id="questions" class="scroll-mt-20 border-t border-line">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-24 grid lg:grid-cols-12 gap-10">
+      <h2 class="lg:col-span-4 text-3xl md:text-[2.6rem] font-semibold tracking-[-0.03em] leading-[1.1]">${esc(f.title)}</h2>
+      <dl class="lg:col-span-8">
+        ${list(f.items).map(x => `<div ${/install/i.test(x.question) ? 'id="install" ' : ''}class="scroll-mt-20 grid md:grid-cols-[2fr_3fr] gap-2 md:gap-8 py-6 border-t border-line">
+          <dt class="font-medium">${esc(x.question)}</dt><dd class="text-muted leading-relaxed">${esc(x.answer)}</dd>
+        </div>`).join('')}
+      </dl>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 md:px-8 pb-20">
+    <figure class="aspect-[16/9] md:aspect-[21/8] overflow-hidden bg-surface">${pic(cl.image, '', cl.title)}</figure>
+    <div class="mt-8 grid lg:grid-cols-12 gap-6">
+      <h2 class="lg:col-span-7 text-3xl md:text-[2.6rem] font-semibold tracking-[-0.03em] leading-[1.1]">${esc(cl.title)}</h2>
+      <p class="lg:col-span-4 lg:col-start-9 text-muted leading-relaxed self-end">${esc(cl.text)}</p>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-line">
+  <div class="max-w-7xl mx-auto px-4 md:px-8 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6 text-sm text-muted">
+    <div class="flex items-center gap-3"><img src="icon.png" alt="" class="h-8 w-8"><p class="max-w-xl">${esc(ft.text)}</p></div>
+    ${ft.studio_link ? `<a class="hover:text-ink transition-colors" href="${esc(ft.studio_link)}">cinevisualstudios.com</a>` : ''}
+  </div>
 </footer>`;
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }
@@ -183,7 +198,7 @@ ${sell ? `<section id="pricing" class="pb-24 px-6 text-center scroll-mt-20">
 fetch('content/site.json?v=' + Date.now())
   .then(r => r.json())
   .then(render)
-  .catch(() => { document.getElementById('app').innerHTML = '<p class="p-10 text-center">Sorry, the page could not load. Please refresh.</p>'; });
+  .catch(() => { document.getElementById('app').innerHTML = '<p class="p-10 text-center">This page could not load. Please refresh.</p>'; });
 </script>
 </body>
 </html>

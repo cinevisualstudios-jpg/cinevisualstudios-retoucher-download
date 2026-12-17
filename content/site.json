@@ -5,22 +5,18 @@
     "buy_link": "https://buy.stripe.com/test_14AbJ05Y2gdM2lfbPhgrS00",
     "price": "$15",
     "currency": "CAD",
-    "promo_bar": "Launch price: $15 CAD, one time. No subscription, no per-photo fees."
+    "promo_bar": "Launch price: $15 CAD, one time. No subscription and no per-photo fees."
   },
   "hero": {
-    "eyebrow": "AI editing studio for Lightroom Classic",
-    "title_start": "Edit a whole wedding",
-    "title_highlight": "in your style",
-    "title_end": "before the coffee's cold.",
-    "subtitle": "Retoucher learns how you edit, applies your look, adds AI retouching and hands every photo back to Lightroom, fully editable. Built by a working wedding studio, for photographers.",
+    "title_start": "Your edit on",
+    "title_highlight": "every frame",
+    "title_end": "of the wedding.",
+    "subtitle": "Retoucher learns how you edit in Lightroom Classic, then applies your style and retouching to the photos you picked.",
     "button": "Get Retoucher",
-    "reassure": "Runs on your Mac · Works inside Lightroom Classic · Your photos never leave your computer",
-    "image_large": "https://images.unsplash.com/photo-1550180390-11f5e76784c8?auto=format&fit=crop&w=1100&q=75",
-    "image_top": "https://images.unsplash.com/photo-1503350659573-076be1027134?auto=format&fit=crop&w=900&q=75",
-    "image_bottom": "https://images.unsplash.com/photo-1624228652954-9e3725a2a4f8?auto=format&fit=crop&w=900&q=75"
+    "reassure": "For Mac. Runs alongside Lightroom Classic. Your photos stay on your computer.",
+    "image_large": "https://images.unsplash.com/photo-1550180390-11f5e76784c8?auto=format&fit=crop&w=1100&q=75"
   },
   "gallery": {
-    "caption": "Made by CineVisualStudios, a working wedding studio.",
     "images": [
       "https://images.unsplash.com/photo-1742442451705-b9f9849899b5?auto=format&fit=crop&w=700&q=75",
       "https://images.unsplash.com/photo-1460978812857-470ed1c77af0?auto=format&fit=crop&w=700&q=75",
@@ -33,117 +29,102 @@
       "https://images.unsplash.com/photo-1536567307162-551e460b7fc2?auto=format&fit=crop&w=700&q=75"
     ]
   },
-  "pillars": {
-    "eyebrow": "One app, three superpowers",
-    "title": "Your eye. Your look. Without the late nights.",
-    "items": [
-      "Personal AI style",
-      "Your looks & presets",
-      "AI masks & retouching"
-    ]
-  },
   "workflow": {
-    "eyebrow": "The workflow",
-    "title": "From cull to client-ready in four steps",
-    "subtitle": "Retoucher works alongside Lightroom Classic, not instead of it. Every edit lands as ordinary develop settings you can keep tweaking.",
+    "title": "How it fits your workflow",
+    "subtitle": "You still cull in Lightroom. Retoucher does the editing, and every change stays a normal Lightroom setting you can adjust.",
     "steps": [
       {
         "title": "Cull",
-        "text": "Pick in Lightroom with flags, stars or colour labels. Retoucher reads your open catalog and filters by flag, rating, label and folder.",
+        "text": "Flag, star or label your picks in Lightroom as usual. Retoucher reads the open catalog and filters by any of them.",
         "image": "https://images.unsplash.com/photo-1696805966300-2d13a1c9aee3?auto=format&fit=crop&w=700&q=75"
       },
       {
         "title": "Edit",
-        "text": "Your personal style sets exposure, white balance and tone for every frame, then your chosen look goes on top.",
+        "text": "Your learned style sets exposure, white balance and tone for each frame. Your chosen look goes on top.",
         "image": "https://images.unsplash.com/photo-1643216583837-f6d664d48eac?auto=format&fit=crop&w=700&q=75"
       },
       {
         "title": "Retouch",
-        "text": "Lightroom's own AI masks for skin, eyes, teeth, subject, background and sky, at the strength you choose.",
+        "text": "Lightroom's own AI masks for skin, eyes, teeth, subject, background and sky, at the strength you set.",
         "image": "https://images.unsplash.com/photo-1742569180485-98676fbbb83f?auto=format&fit=crop&w=700&q=75"
       },
       {
         "title": "Deliver",
-        "text": "Check a test batch, send the rest, and fine-tune anything in Lightroom. One click undoes the lot.",
+        "text": "Check a test batch, send the rest, then fine-tune in Lightroom. One click undoes the whole batch.",
         "image": "https://images.unsplash.com/photo-1617725145063-56958eadf557?auto=format&fit=crop&w=700&q=75"
       }
     ]
   },
   "features": [
     {
-      "eyebrow": "Personal AI style",
-      "title": "It learns how you edit",
-      "text": "Point Retoucher at a catalog you've already finished. In about a minute it learns your exposure, white balance and tone, then predicts them for every new photo from the shoot.",
+      "title": "It learns from photos you've already edited",
+      "text": "Point it at a catalog you finished. In about a minute it learns your exposure, white balance and tone, then predicts them for each new photo from the shoot.",
       "points": [
-        "Train a style for each look you shoot: bright and airy, dark and moody, film",
-        "Runs on your Mac, so training is fast and private",
+        "Train a separate style for each look you shoot",
+        "Training runs on your Mac and stays private",
         "Every slider stays editable in Lightroom"
       ],
       "image": "https://images.unsplash.com/photo-1609737944646-89d957a451bc?auto=format&fit=crop&w=1100&q=75"
     },
     {
-      "eyebrow": "Looks",
-      "title": "Your presets, plus fifteen of ours",
-      "text": "Retoucher uses the presets and profiles already installed in Lightroom, LUT-based ones included, and adds fifteen built-in looks: film, black and white, light and airy, dark and moody.",
+      "title": "Use your own presets, or one of fifteen looks",
+      "text": "Retoucher reads the presets and profiles already in Lightroom, LUT-based ones included. It also ships with fifteen looks, from film to black and white.",
       "points": [
-        "Preview any look on sample photos before touching your catalog",
-        "Dial the strength up or down",
+        "Preview a look on sample photos before it touches your catalog",
+        "Set the strength of the look",
         "Your presets are read, never copied or uploaded"
       ],
       "image": "https://images.unsplash.com/photo-1634729108603-b3ea9ea28cc9?auto=format&fit=crop&w=1100&q=75"
     },
     {
-      "eyebrow": "Built for big days",
-      "title": "Hundreds of RAWs. One coffee.",
-      "text": "Retoucher edits a spread of test photos first. Like them? It edits the rest, with progress and time remaining. Don't? It undoes them.",
+      "title": "Test a few, then edit the rest",
+      "text": "Retoucher edits a spread of sample photos first. If you like them, it edits the rest and shows the time remaining. If not, one click undoes them.",
       "points": [
-        "Edited photos are tagged, and any that need a second look go into a collection",
-        "No account, no upload, no cloud: photos and catalogs stay on your Mac",
-        "No per-photo fees, ever"
+        "Edited photos are tagged in your catalog",
+        "Photos that need a second look go into their own collection",
+        "No account, no upload, no per-photo fee"
       ],
       "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1100&q=75"
     }
   ],
   "tools": {
-    "eyebrow": "AI tools",
-    "title": "Retouching that used to take all weekend",
-    "subtitle": "Retoucher adds Lightroom's own AI masks with gentle, natural adjustments, and removes any mask that finds nothing.",
+    "title": "The retouching it adds",
+    "subtitle": "It uses Lightroom's own AI masks with gentle settings, and removes any mask that finds nothing.",
     "items": [
       {
         "title": "Smooth skin",
-        "text": "Soft, natural skin that still looks like skin.",
+        "text": "Softens skin and keeps the texture.",
         "image": "https://images.unsplash.com/photo-1601440497822-a52fd8d2863d?auto=format&fit=crop&w=800&q=75"
       },
       {
         "title": "Brighten eyes",
-        "text": "A touch of clarity and light where it matters.",
+        "text": "A little light and clarity in the eyes.",
         "image": "https://images.unsplash.com/photo-1563715992443-774938f3e3b0?auto=format&fit=crop&w=800&q=75"
       },
       {
         "title": "Whiten teeth",
-        "text": "Subtle whitening on every smile in the set.",
+        "text": "Gentle whitening on every smile.",
         "image": "https://images.unsplash.com/photo-1773688189513-4f3f2f694cb6?auto=format&fit=crop&w=800&q=75"
       },
       {
         "title": "Subject mask",
-        "text": "Lift the couple away from the scene.",
+        "text": "Separates the couple from the scene.",
         "image": "https://images.unsplash.com/photo-1720535874037-baa991defb3b?auto=format&fit=crop&w=800&q=75"
       },
       {
         "title": "Background mask",
-        "text": "Calm busy backgrounds without touching people.",
+        "text": "Quiets a busy background without touching people.",
         "image": "https://images.unsplash.com/photo-1535428245347-3ab06a1b100a?auto=format&fit=crop&w=800&q=75"
       },
       {
         "title": "Sky",
-        "text": "Balanced, believable skies across the gallery.",
+        "text": "Balances skies across the gallery.",
         "image": "https://images.unsplash.com/photo-1742442451705-b9f9849899b5?auto=format&fit=crop&w=800&q=75"
       }
     ]
   },
   "pricing": {
-    "eyebrow": "Pricing",
-    "title": "One price. Yours to keep.",
+    "title": "One price, yours to keep",
     "badge": "Launch price",
     "note": "one-time",
     "includes": [
@@ -156,7 +137,7 @@
     "small_print": "Secure checkout by Stripe · Download link right after payment"
   },
   "faq": {
-    "title": "Questions, answered",
+    "title": "Questions",
     "items": [
       {
         "question": "What do I need to run it?",
@@ -181,8 +162,8 @@
     ]
   },
   "closing": {
-    "title": "More weddings. Fewer late nights.",
-    "text": "Hand the repetitive edits to Retoucher and spend the time behind the camera, or with the people you love.",
+    "title": "Spend the evening somewhere other than Lightroom.",
+    "text": "Retoucher handles the repetitive edits. You still have the final say on every photo.",
     "image": "https://images.unsplash.com/photo-1624228652970-f4b8b27577c8?auto=format&fit=crop&w=1800&q=75"
   },
   "footer": {
