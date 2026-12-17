@@ -29,6 +29,27 @@
       "https://images.unsplash.com/photo-1536567307162-551e460b7fc2?auto=format&fit=crop&w=700&q=75"
     ]
   },
+  "app_screens": {
+    "title": "Inside the app",
+    "subtitle": "Real screens from Retoucher on a Mac. Four steps down the left, and your learned styles underneath.",
+    "screens": [
+      {
+        "title": "Styles",
+        "caption": "A style learned from 1,165 edited engagement photos. The bars show how closely it matches your own highlights, shadows and whites.",
+        "image": "/uploads/app/styles.jpg"
+      },
+      {
+        "title": "Look",
+        "caption": "Your own Lightroom presets, listed by folder, with a strength slider and a before and after toggle.",
+        "image": "/uploads/app/look.jpg"
+      },
+      {
+        "title": "Retouch",
+        "caption": "Six retouches you can switch on or off. Each one adds a Lightroom AI mask you can still adjust.",
+        "image": "/uploads/app/retouch.jpg"
+      }
+    ]
+  },
   "workflow": {
     "title": "How it fits your workflow",
     "subtitle": "You still cull in Lightroom. Retoucher does the editing, and every change stays a normal Lightroom setting you can adjust.",
