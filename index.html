@@ -87,8 +87,8 @@ ${sell && s.promo_bar ? `<a href="#pricing" class="block bg-accent text-on-accen
   </section>
 
   ${sheet.length ? `<section aria-label="Contact sheet" class="border-y border-line bg-surface/60">
-    <div class="max-w-7xl mx-auto px-4 md:px-8 py-8 overflow-x-auto">
-      <div class="grid grid-flow-col auto-cols-[42%] sm:auto-cols-[28%] lg:auto-cols-fr gap-3 min-w-max lg:min-w-0">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-10 overflow-x-auto">
+      <div class="grid grid-flow-col auto-cols-[42%] sm:auto-cols-[28%] lg:auto-cols-fr gap-3 min-w-max lg:min-w-0 px-2 pt-3">
         ${sheet.map((src, i) => `<figure class="${i === 2 ? 'pick relative' : ''}">
           <div class="aspect-[3/4] overflow-hidden bg-bg">${pic(src)}</div>
           <figcaption class="frame-no mt-2 ${i === 2 ? '!text-accent' : ''}">${String(i + 12).padStart(2, '0')}A${i === 2 ? '  picked' : ''}</figcaption>
