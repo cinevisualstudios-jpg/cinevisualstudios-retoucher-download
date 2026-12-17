@@ -27,6 +27,8 @@ content:
         label: Top section
         type: object
         fields:
+          - { name: app_image, label: App screenshot under the top section, type: image }
+          - { name: app_caption, label: Caption under the app screenshot, type: string }
           - { name: title_start, label: Headline (start), type: string }
           - { name: title_highlight, label: Headline (gold italic part), type: string }
           - { name: title_end, label: Headline (end), type: string }

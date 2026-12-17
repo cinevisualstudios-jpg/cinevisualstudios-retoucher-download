@@ -11,10 +11,12 @@
     "title_start": "Your edit on",
     "title_highlight": "every frame",
     "title_end": "of the wedding.",
-    "subtitle": "Retoucher learns how you edit in Lightroom Classic, then applies your style and retouching to the photos you picked.",
+    "subtitle": "Retoucher sorts the shoot for you, then applies your Lightroom style and retouching to the keepers.",
     "button": "Get Retoucher",
     "reassure": "For Mac. Runs alongside Lightroom Classic. Your photos stay on your computer.",
-    "image_large": "https://images.unsplash.com/photo-1550180390-11f5e76784c8?auto=format&fit=crop&w=1100&q=75"
+    "image_large": "https://images.unsplash.com/photo-1550180390-11f5e76784c8?auto=format&fit=crop&w=1100&q=75",
+    "app_image": "/uploads/app/cull.jpg",
+    "app_caption": "The Cull step in Retoucher 0.5, shown with an example shoot."
   },
   "gallery": {
     "images": [
@@ -31,17 +33,17 @@
   },
   "app_screens": {
     "title": "Inside the app",
-    "subtitle": "Real screens from Retoucher on a Mac. Four steps down the left, and your learned styles underneath.",
+    "subtitle": "Screens from Retoucher 0.5 with an example shoot. Five steps across the top: Cull, Photos, Look, Retouch, Review and send.",
     "screens": [
       {
-        "title": "Styles",
-        "caption": "A style learned from 1,165 edited engagement photos. The bars show how closely it matches your own highlights, shadows and whites.",
-        "image": "/uploads/app/styles.jpg"
+        "title": "Cull",
+        "caption": "Every frame lands in Keepers, To review or Rejected, with the reason it was flagged: closed eyes, soft focus, too dark, a repeat of the shot before. Choose what to look for and how strict to be.",
+        "image": "/uploads/app/cull.jpg"
       },
       {
-        "title": "Look",
-        "caption": "Your own Lightroom presets, listed by folder, with a strength slider and a before and after toggle.",
-        "image": "/uploads/app/look.jpg"
+        "title": "Review",
+        "caption": "A big view with the score, focus, exposure and eye readings. Keep with P, reject with X, rate with 0 to 5, and see the other frames of the same moment underneath.",
+        "image": "/uploads/app/review.jpg"
       },
       {
         "title": "Retouch",
@@ -52,11 +54,11 @@
   },
   "workflow": {
     "title": "How it fits your workflow",
-    "subtitle": "You still cull in Lightroom. Retoucher does the editing, and every change stays a normal Lightroom setting you can adjust.",
+    "subtitle": "Retoucher sorts the shoot, then does the editing. Every change stays a normal Lightroom setting you can adjust.",
     "steps": [
       {
         "title": "Cull",
-        "text": "Flag, star or label your picks in Lightroom as usual. Retoucher reads the open catalog and filters by any of them.",
+        "text": "Point Retoucher at the shoot folder. It sets aside blurry frames, closed eyes, bad exposure and repeats, and sends keepers to Lightroom as stars and a green label.",
         "image": "https://images.unsplash.com/photo-1696805966300-2d13a1c9aee3?auto=format&fit=crop&w=700&q=75"
       },
       {
@@ -162,7 +164,11 @@
     "items": [
       {
         "question": "What do I need to run it?",
-        "answer": "A Mac (Apple Silicon or Intel) and Lightroom Classic 13.3 or later, which is needed for the AI masks."
+        "answer": "A Mac with Apple Silicon (M1 or later) and Lightroom Classic 13.3 or later, which is needed for the AI masks."
+      },
+      {
+        "question": "Does culling upload my photos?",
+        "answer": "No. The culling runs on your Mac. The photos are read from the folder and nothing is sent anywhere."
       },
       {
         "question": "macOS says it can't open the app. What do I do?",

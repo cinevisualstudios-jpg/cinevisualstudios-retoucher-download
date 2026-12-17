@@ -54,6 +54,7 @@ function render(c) {
   const h = c.hero || {}, w = c.workflow || {}, t = c.tools || {}, pr = c.pricing || {}, f = c.faq || {}, cl = c.closing || {}, ft = c.footer || {};
   const [f1, f2, f3] = list(c.features);
   const ap = c.app_screens || {};
+  const shots = list(ap.screens).filter((x) => x.image !== (c.hero || {}).app_image);
   const sheet = list((c.gallery || {}).images).slice(0, 8);
   const price = `${esc(s.price)} ${esc(s.currency)}`.trim();
 
@@ -88,6 +89,13 @@ ${sell && s.promo_bar ? `<a href="#pricing" class="block bg-accent text-on-accen
     <figure class="lg:col-span-5 aspect-[4/5] overflow-hidden bg-surface">${pic(h.image_large, '', 'Bride in a lace veil', false)}</figure>
   </section>
 
+  ${h.app_image ? `<section aria-label="The app" class="max-w-7xl mx-auto px-4 md:px-8 pb-20">
+    <figure class="border border-line bg-surface p-2 md:p-3 shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)]">
+      <img src="${esc(h.app_image)}" alt="Retoucher Cull screen" class="w-full h-auto block">
+    </figure>
+    <p class="mt-3 frame-no">${esc(h.app_caption || '')}</p>
+  </section>` : ''}
+
   ${sheet.length ? `<section aria-label="Contact sheet" class="border-y border-line bg-surface/60">
     <div class="max-w-7xl mx-auto px-4 md:px-8 py-10 overflow-x-auto">
       <div class="grid grid-flow-col auto-cols-[42%] sm:auto-cols-[28%] lg:auto-cols-fr gap-3 min-w-max lg:min-w-0 px-2 pt-3">
@@ -99,15 +107,15 @@ ${sell && s.promo_bar ? `<a href="#pricing" class="block bg-accent text-on-accen
     </div>
   </section>` : ''}
 
-  ${list(ap.screens).length ? `<section id="inside" class="scroll-mt-20 max-w-7xl mx-auto px-4 md:px-8 pt-24">
+  ${shots.length ? `<section id="inside" class="scroll-mt-20 max-w-7xl mx-auto px-4 md:px-8 pt-24">
     <div class="grid lg:grid-cols-12 gap-8 items-end">
       <h2 class="lg:col-span-5 text-3xl md:text-[2.6rem] font-semibold tracking-[-0.03em] leading-[1.1]">${esc(ap.title)}</h2>
       <p class="lg:col-span-6 lg:col-start-7 text-muted leading-relaxed">${esc(ap.subtitle)}</p>
     </div>
     <div class="mt-12 grid md:grid-cols-2 gap-x-6 gap-y-12">
-      ${list(ap.screens).map((x, i) => `<figure class="${i === 0 ? 'md:col-span-2' : ''}">
+      ${shots.map((x, i) => `<figure class="${i === 0 && shots.length % 2 ? 'md:col-span-2' : ''}">
         <div class="border border-line bg-surface p-2 md:p-3"><img src="${esc(x.image)}" alt="Retoucher ${esc(x.title)} screen" loading="lazy" class="w-full h-auto block"></div>
-        <figcaption class="mt-4 grid ${i === 0 ? 'md:grid-cols-12' : ''} gap-2"><span class="${i === 0 ? 'md:col-span-3' : ''} font-semibold">${esc(x.title)}</span><span class="${i === 0 ? 'md:col-span-7' : ''} text-muted text-[15px] leading-relaxed">${esc(x.caption)}</span></figcaption>
+        <figcaption class="mt-4 grid ${i === 0 && shots.length % 2 ? 'md:grid-cols-12' : ''} gap-2"><span class="${i === 0 && shots.length % 2 ? 'md:col-span-3' : ''} font-semibold">${esc(x.title)}</span><span class="${i === 0 && shots.length % 2 ? 'md:col-span-7' : ''} text-muted text-[15px] leading-relaxed">${esc(x.caption)}</span></figcaption>
       </figure>`).join('')}
     </div>
   </section>` : ''}
