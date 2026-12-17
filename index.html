@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CineVisualStudios Retoucher — AI editing studio for Lightroom Classic</title>
-<meta name="description" content="CineVisualStudios Retoucher learns your editing style and edits, retouches and finishes whole weddings inside Lightroom Classic. One-time purchase, for Mac.">
+<meta name="description" content="CineVisualStudios Retoucher learns your editing style and edits, retouches and finishes whole weddings inside Lightroom Classic. For Mac.">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,7 +46,9 @@ const tick = t => `<li class="flex gap-3"><span class="badge badge-secondary bad
 const list = a => Array.isArray(a) ? a : [];
 
 function render(c) {
-  const s = c.settings || {}, buy = esc(s.buy_link || '#'), price = `${esc(s.price)} ${esc(s.currency)}`.trim();
+  const s = c.settings || {}, sell = !!s.sales_open, buy = esc(s.buy_link || '#'), price = `${esc(s.price)} ${esc(s.currency)}`.trim();
+  const soon = esc(s.coming_soon_text || 'Coming soon');
+  const cta = (cls, withPrice) => sell ? `<a href="${buy}" class="${cls}">${esc((c.hero||{}).button)}${withPrice ? ' · ' + price : ''}</a>` : `<span class="${cls} btn-disabled !bg-base-300 !text-base-content/70">${soon}</span>`;
   const h = c.hero || {}, g = c.gallery || {}, p = c.pillars || {}, w = c.workflow || {}, t = c.tools || {}, pr = c.pricing || {}, f = c.faq || {}, cl = c.closing || {}, ft = c.footer || {};
   const strip = list(g.images);
   const feature = (x, i) => `
@@ -63,12 +65,12 @@ function render(c) {
 </section>`;
 
   document.getElementById('app').innerHTML = `
-${s.promo_bar ? `<div class="bg-primary text-primary-content text-center text-sm py-2.5 px-4">${esc(s.promo_bar)} <a href="#pricing" class="link font-semibold ml-2">See what's included →</a></div>` : ''}
+${sell && s.promo_bar ? `<div class="bg-primary text-primary-content text-center text-sm py-2.5 px-4">${esc(s.promo_bar)} <a href="#pricing" class="link font-semibold ml-2">See what's included →</a></div>` : ''}
 
 <div class="navbar sticky top-0 z-30 bg-base-100/80 backdrop-blur border-b border-white/5 px-4 lg:px-10">
   <div class="navbar-start"><a href="#" class="flex items-center gap-3"><img src="icon.png" alt="" class="h-9 w-9 rounded-lg"><span class="font-serif text-xl font-semibold text-cream">CineVisualStudios Retoucher</span></a></div>
-  <div class="navbar-center hidden lg:flex"><ul class="menu menu-horizontal gap-1 text-sm text-base-content/70"><li><a href="#workflow">Workflow</a></li><li><a href="#tools">AI tools</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-  <div class="navbar-end"><a href="${buy}" class="btn btn-primary btn-sm rounded-full px-5">${esc(h.button || 'Get Retoucher')}</a></div>
+  <div class="navbar-center hidden lg:flex"><ul class="menu menu-horizontal gap-1 text-sm text-base-content/70"><li><a href="#workflow">Workflow</a></li><li><a href="#tools">AI tools</a></li>${sell ? '<li><a href="#pricing">Pricing</a></li>' : ''}<li><a href="#faq">FAQ</a></li></ul></div>
+  <div class="navbar-end">${sell ? `<a href="${buy}" class="btn btn-primary btn-sm rounded-full px-5">${esc(h.button || 'Get Retoucher')}</a>` : `<span class="badge badge-outline badge-secondary">${soon}</span>`}</div>
 </div>
 
 <section class="hero py-16 lg:py-24">
@@ -78,7 +80,7 @@ ${s.promo_bar ? `<div class="bg-primary text-primary-content text-center text-sm
       <h1 class="font-serif text-5xl md:text-7xl leading-[.98] text-cream font-medium mb-6">${esc(h.title_start)} <em class="text-gold">${esc(h.title_highlight)}</em> ${esc(h.title_end)}</h1>
       <p class="text-lg text-base-content/70 max-w-xl mb-8">${esc(h.subtitle)}</p>
       <div class="flex flex-wrap gap-3">
-        <a href="${buy}" class="btn btn-primary btn-lg rounded-full px-8">${esc(h.button)} · ${price}</a>
+        ${cta('btn btn-primary btn-lg rounded-full px-8', true)}
         <a href="#workflow" class="btn btn-outline btn-lg rounded-full px-8 border-base-300">See how it works</a>
       </div>
       <p class="text-sm text-base-content/60 mt-4">${esc(h.reassure)}</p>
@@ -136,7 +138,7 @@ ${list(c.features).slice(0, 2).map(feature).join('')}
 
 ${list(c.features).slice(2).map((x, i) => feature(x, i + 2)).join('')}
 
-<section id="pricing" class="pb-24 px-6 text-center scroll-mt-20">
+${sell ? `<section id="pricing" class="pb-24 px-6 text-center scroll-mt-20">
   <p class="eyebrow">${esc(pr.eyebrow)}</p><h2 class="h2">${esc(pr.title)}</h2>
   <div class="card bg-base-200 border border-secondary max-w-lg mx-auto mt-12 text-left">
     <div class="card-body p-10">
@@ -147,7 +149,7 @@ ${list(c.features).slice(2).map((x, i) => feature(x, i + 2)).join('')}
       <p class="text-center text-sm text-base-content/60 mt-3">${esc(pr.small_print)}</p>
     </div>
   </div>
-</section>
+</section>` : ''}
 
 <section id="faq" class="pb-24 px-6 scroll-mt-20">
   <div class="max-w-3xl mx-auto">
@@ -165,7 +167,7 @@ ${list(c.features).slice(2).map((x, i) => feature(x, i + 2)).join('')}
       <div class="max-w-xl">
         <h2 class="font-serif text-5xl md:text-7xl text-cream leading-tight mb-5">${esc(cl.title)}</h2>
         <p class="text-lg text-white/80 mb-8">${esc(cl.text)}</p>
-        <a href="${buy}" class="btn btn-primary btn-lg rounded-full px-8">${esc(h.button)} · ${price}</a>
+        ${cta('btn btn-primary btn-lg rounded-full px-8', true)}
       </div>
     </div>
   </div>
@@ -173,7 +175,7 @@ ${list(c.features).slice(2).map((x, i) => feature(x, i + 2)).join('')}
 
 <footer class="footer sm:footer-horizontal border-t border-base-300 px-6 lg:px-10 py-12 text-base-content/60 text-sm">
   <aside class="flex items-center gap-3"><img src="icon.png" alt="" class="h-10 w-10 rounded-lg"><div><p class="text-cream">CineVisualStudios Retoucher</p><p>${esc(ft.text)}</p></div></aside>
-  <nav class="sm:justify-self-end flex flex-wrap gap-6"><a class="link link-hover" href="#workflow">Workflow</a><a class="link link-hover" href="#tools">AI tools</a><a class="link link-hover" href="#pricing">Pricing</a><a class="link link-hover" href="#faq">FAQ</a>${ft.studio_link ? `<a class="link link-hover" href="${esc(ft.studio_link)}">Studio</a>` : ''}</nav>
+  <nav class="sm:justify-self-end flex flex-wrap gap-6"><a class="link link-hover" href="#workflow">Workflow</a><a class="link link-hover" href="#tools">AI tools</a>${sell ? '<a class="link link-hover" href="#pricing">Pricing</a>' : ''}<a class="link link-hover" href="#faq">FAQ</a>${ft.studio_link ? `<a class="link link-hover" href="${esc(ft.studio_link)}">Studio</a>` : ''}</nav>
 </footer>`;
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }

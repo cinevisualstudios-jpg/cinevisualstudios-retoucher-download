@@ -16,7 +16,9 @@ content:
         label: Shop settings
         type: object
         fields:
-          - { name: buy_link, label: Buy button link (Stripe), type: string, required: true }
+          - { name: sales_open, label: "Selling is ON (shows price, pricing section and Buy buttons)", type: boolean }
+          - { name: coming_soon_text, label: Button text while selling is OFF, type: string }
+          - { name: buy_link, label: Buy button link (Stripe), type: string }
           - { name: price, label: Price, type: string, description: "e.g. $15" }
           - { name: currency, label: Currency, type: string, description: "e.g. CAD" }
           - { name: promo_bar, label: Top announcement bar (leave empty to hide), type: string }
