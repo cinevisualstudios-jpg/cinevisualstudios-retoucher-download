@@ -1,0 +1,198 @@
+{
+  "settings": {
+    "buy_link": "https://buy.stripe.com/test_14AbJ05Y2gdM2lfbPhgrS00",
+    "price": "$15",
+    "currency": "CAD",
+    "promo_bar": "Launch price: $15 CAD, one time. No subscription, no per-photo fees."
+  },
+  "hero": {
+    "eyebrow": "AI editing studio for Lightroom Classic",
+    "title_start": "Edit a whole wedding",
+    "title_highlight": "in your style",
+    "title_end": "before the coffee's cold.",
+    "subtitle": "Retoucher learns how you edit, applies your look, adds AI retouching and hands every photo back to Lightroom, fully editable. Built by a working wedding studio, for photographers.",
+    "button": "Get Retoucher",
+    "reassure": "One-time payment · Instant download · Your photos never leave your computer",
+    "image_large": "https://images.unsplash.com/photo-1492175742197-ed20dc5a6bed?auto=format&fit=crop&w=1100&q=75",
+    "image_top": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=900&q=75",
+    "image_bottom": "https://images.unsplash.com/photo-1622277430358-f4d134452e2e?auto=format&fit=crop&w=900&q=75"
+  },
+  "gallery": {
+    "caption": "Made by CineVisualStudios, a working wedding studio.",
+    "images": [
+      "https://images.unsplash.com/photo-1600685890506-593fdf55949b?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1502955422409-06e43fd3eff3?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1610047614301-13c63f00c032?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1549416878-b9ca95e26903?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1574871786514-46e1680ea587?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1621621667797-e06afc217fb0?auto=format&fit=crop&w=700&q=75",
+      "https://images.unsplash.com/photo-1599462616558-2b75fd26a283?auto=format&fit=crop&w=700&q=75"
+    ]
+  },
+  "pillars": {
+    "eyebrow": "One app, three superpowers",
+    "title": "Your eye. Your look. Without the late nights.",
+    "items": [
+      "Personal AI style",
+      "Your looks & presets",
+      "AI masks & retouching"
+    ]
+  },
+  "workflow": {
+    "eyebrow": "The workflow",
+    "title": "From cull to client-ready in four steps",
+    "subtitle": "Retoucher works alongside Lightroom Classic, not instead of it. Every edit lands as ordinary develop settings you can keep tweaking.",
+    "steps": [
+      {
+        "title": "Cull",
+        "text": "Pick in Lightroom with flags, stars or colour labels. Retoucher reads your open catalog and filters by flag, rating, label and folder.",
+        "image": "https://images.unsplash.com/photo-1502955422409-06e43fd3eff3?auto=format&fit=crop&w=700&q=75"
+      },
+      {
+        "title": "Edit",
+        "text": "Your personal style sets exposure, white balance and tone for every frame, then your chosen look goes on top.",
+        "image": "https://images.unsplash.com/photo-1549416878-b9ca95e26903?auto=format&fit=crop&w=700&q=75"
+      },
+      {
+        "title": "Retouch",
+        "text": "Lightroom's own AI masks for skin, eyes, teeth, subject, background and sky, at the strength you choose.",
+        "image": "https://images.unsplash.com/photo-1599462616558-2b75fd26a283?auto=format&fit=crop&w=700&q=75"
+      },
+      {
+        "title": "Deliver",
+        "text": "Check a test batch, send the rest, and fine-tune anything in Lightroom. One click undoes the lot.",
+        "image": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=75"
+      }
+    ]
+  },
+  "features": [
+    {
+      "eyebrow": "Personal AI style",
+      "title": "It learns how you edit",
+      "text": "Point Retoucher at a catalog you've already finished. In about a minute it learns your exposure, white balance and tone, then predicts them for every new photo from the shoot.",
+      "points": [
+        "Train a style for each look you shoot: bright and airy, dark and moody, film",
+        "Runs on your Mac, so training is fast and private",
+        "Every slider stays editable in Lightroom"
+      ],
+      "image": "https://images.unsplash.com/photo-1600685890506-593fdf55949b?auto=format&fit=crop&w=1100&q=75"
+    },
+    {
+      "eyebrow": "Looks",
+      "title": "Your presets, plus fifteen of ours",
+      "text": "Retoucher uses the presets and profiles already installed in Lightroom, LUT-based ones included, and adds fifteen built-in looks: film, black and white, light and airy, dark and moody.",
+      "points": [
+        "Preview any look on sample photos before touching your catalog",
+        "Dial the strength up or down",
+        "Your presets are read, never copied or uploaded"
+      ],
+      "image": "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=1100&q=75"
+    },
+    {
+      "eyebrow": "Built for big days",
+      "title": "Hundreds of RAWs. One coffee.",
+      "text": "Retoucher edits a spread of test photos first. Like them? It edits the rest, with progress and time remaining. Don't? It undoes them.",
+      "points": [
+        "Edited photos are tagged, and any that need a second look go into a collection",
+        "No account, no upload, no cloud: photos and catalogs stay on your Mac",
+        "No per-photo fees, ever"
+      ],
+      "image": "https://images.unsplash.com/photo-1622277430358-f4d134452e2e?auto=format&fit=crop&w=1100&q=75"
+    }
+  ],
+  "tools": {
+    "eyebrow": "AI tools",
+    "title": "Retouching that used to take all weekend",
+    "subtitle": "Retoucher adds Lightroom's own AI masks with gentle, natural adjustments, and removes any mask that finds nothing.",
+    "items": [
+      {
+        "title": "Smooth skin",
+        "text": "Soft, natural skin that still looks like skin.",
+        "image": "https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=800&q=75"
+      },
+      {
+        "title": "Brighten eyes",
+        "text": "A touch of clarity and light where it matters.",
+        "image": "https://images.unsplash.com/photo-1574871786514-46e1680ea587?auto=format&fit=crop&w=800&q=75"
+      },
+      {
+        "title": "Whiten teeth",
+        "text": "Subtle whitening on every smile in the set.",
+        "image": "https://images.unsplash.com/photo-1610047614301-13c63f00c032?auto=format&fit=crop&w=800&q=75"
+      },
+      {
+        "title": "Subject mask",
+        "text": "Lift the couple away from the scene.",
+        "image": "https://images.unsplash.com/photo-1492175742197-ed20dc5a6bed?auto=format&fit=crop&w=800&q=75"
+      },
+      {
+        "title": "Background mask",
+        "text": "Calm busy backgrounds without touching people.",
+        "image": "https://images.unsplash.com/photo-1621621667797-e06afc217fb0?auto=format&fit=crop&w=800&q=75"
+      },
+      {
+        "title": "Sky",
+        "text": "Balanced, believable skies across the gallery.",
+        "image": "https://images.unsplash.com/photo-1502955422409-06e43fd3eff3?auto=format&fit=crop&w=800&q=75"
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "One price. Yours to keep.",
+    "badge": "Launch price",
+    "note": "one-time",
+    "includes": [
+      "Personal AI styles, unlimited training",
+      "15 built-in looks plus all your Lightroom presets",
+      "AI masks and retouching",
+      "Unlimited photos, no per-edit fees",
+      "Mac app for Apple Silicon and Intel"
+    ],
+    "small_print": "Secure checkout by Stripe · Download link right after payment"
+  },
+  "faq": {
+    "title": "Questions, answered",
+    "items": [
+      {
+        "question": "What do I need to run it?",
+        "answer": "A Mac (Apple Silicon or Intel) and Lightroom Classic 13.3 or later, which is needed for the AI masks."
+      },
+      {
+        "question": "How do I get the app after paying?",
+        "answer": "As soon as payment goes through you'll see a download link, and it's on your emailed receipt too. Pick Apple Silicon for M1, M2, M3 or M4 Macs, or Intel for older Macs."
+      },
+      {
+        "question": "macOS says it can't open the app. What do I do?",
+        "answer": "Retoucher isn't signed with an Apple developer certificate yet, so macOS blocks it the first time. Drag it to Applications, open Terminal, paste: xattr -cr \"/Applications/CineVisualStudios Retoucher.app\" and press Return. Then open it normally."
+      },
+      {
+        "question": "How do I install it and connect Lightroom?",
+        "answer": "Open the downloaded .dmg and drag CineVisualStudios Retoucher into Applications. Open Retoucher, go to Setup → Lightroom to install the Lightroom Classic plugin, then restart Lightroom."
+      },
+      {
+        "question": "Will it change my photos permanently?",
+        "answer": "No. Edits are written as normal Lightroom develop settings and masks. You can adjust any of them, and one click undoes a whole batch."
+      },
+      {
+        "question": "Do my photos get uploaded anywhere?",
+        "answer": "Never. Retoucher runs entirely on your Mac. There's no account and no cloud processing."
+      },
+      {
+        "question": "Is it a subscription?",
+        "answer": "No. You pay once and keep the app."
+      }
+    ]
+  },
+  "closing": {
+    "title": "More weddings. Fewer late nights.",
+    "text": "Hand the repetitive edits to Retoucher and spend the time behind the camera, or with the people you love.",
+    "image": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1800&q=75"
+  },
+  "footer": {
+    "text": "© 2026 CineVisualStudios. Based on the open-source Retoucan project (MIT licence). Stock photos from Unsplash.",
+    "studio_link": "https://cinevisualstudios.com"
+  }
+}

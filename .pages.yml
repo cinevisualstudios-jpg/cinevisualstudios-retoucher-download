@@ -1,0 +1,134 @@
+# Admin panel for retoucher.cinevisualstudios.com — open https://app.pagescms.org
+# Every save here updates content/site.json and the live site rebuilds in about a minute.
+
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: site
+    label: Website
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: settings
+        label: Shop settings
+        type: object
+        fields:
+          - { name: buy_link, label: Buy button link (Stripe), type: string, required: true }
+          - { name: price, label: Price, type: string, description: "e.g. $15" }
+          - { name: currency, label: Currency, type: string, description: "e.g. CAD" }
+          - { name: promo_bar, label: Top announcement bar (leave empty to hide), type: string }
+
+      - name: hero
+        label: Top section
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label above headline, type: string }
+          - { name: title_start, label: Headline (start), type: string }
+          - { name: title_highlight, label: Headline (gold italic part), type: string }
+          - { name: title_end, label: Headline (end), type: string }
+          - { name: subtitle, label: Intro text, type: text }
+          - { name: button, label: Buy button text, type: string }
+          - { name: reassure, label: Small text under buttons, type: string }
+          - { name: image_large, label: Large photo (left), type: image }
+          - { name: image_top, label: Small photo (top right), type: image }
+          - { name: image_bottom, label: Small photo (bottom right), type: image }
+
+      - name: gallery
+        label: Scrolling photo strip
+        type: object
+        fields:
+          - { name: images, label: Photos, type: image, list: true }
+          - { name: caption, label: Caption under the strip, type: string }
+
+      - name: pillars
+        label: Three superpowers
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - { name: items, label: Pills, type: string, list: true }
+
+      - name: workflow
+        label: Workflow
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - { name: subtitle, label: Intro text, type: text }
+          - name: steps
+            label: Steps
+            type: object
+            list: { min: 1, max: 6, collapsible: { collapsed: true, summary: "{index}. {title}" } }
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: image, label: Photo, type: image }
+
+      - name: features
+        label: Feature sections (photo + text)
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{index}. {title}" } }
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: points, label: Tick points, type: string, list: true }
+          - { name: image, label: Photo, type: image }
+
+      - name: tools
+        label: AI tools grid
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - { name: subtitle, label: Intro text, type: text }
+          - name: items
+            label: Tools
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{index}. {title}" } }
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: string }
+              - { name: image, label: Photo, type: image }
+
+      - name: pricing
+        label: Pricing card
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: title, label: Heading, type: string }
+          - { name: badge, label: Badge (leave empty to hide), type: string }
+          - { name: note, label: Text after price, type: string, description: "e.g. one-time" }
+          - { name: includes, label: What's included, type: string, list: true }
+          - { name: small_print, label: Small print under button, type: string }
+
+      - name: faq
+        label: FAQ
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - name: items
+            label: Questions
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{index}. {question}" } }
+            fields:
+              - { name: question, label: Question, type: string }
+              - { name: answer, label: Answer, type: text }
+
+      - name: closing
+        label: Closing banner
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: image, label: Background photo, type: image }
+
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - { name: text, label: Footer text, type: text }
+          - { name: studio_link, label: Studio website link, type: string }
